@@ -129,7 +129,9 @@ GEM
     mcp (0.20.0)
       json_schemer (>= 2.4)
     mini_mime (1.1.5)
-    minitest (5.27.0)
+    minitest (6.0.6)
+      drb (~> 2.0)
+      prism (~> 1.5)
     msgpack (1.8.3)
     net-imap (0.6.4.1)
       date
@@ -288,7 +290,7 @@ DEPENDENCIES
   debug
   graphql (~> 2.6.3)
   mcp (~> 0.20.0)
-  minitest (~> 5.25)
+  minitest (~> 6.0)
   puma (>= 5.0)
   rails (= 8.0.2)
   rubocop-rails-omakase
