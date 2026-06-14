@@ -8,7 +8,7 @@ class McpGraphqlRegistryTest < ActiveSupport::TestCase
     assert_equal [ "ListProducts", "RenameProduct" ], operations.map(&:name)
     assert_equal [ "list_products", "rename_product" ], operations.map(&:tool_name)
     assert_equal [ "id", "name" ], operations.last.input_schema.fetch(:required)
-    assert_equal "integer", operations.first.output_schema.dig(:properties, :data, :properties, "products", :items, :properties, "priceCents", :type)
+    assert_equal "integer", operations.first.output_schema.dig(:properties, :data, :anyOf, 0, :properties, "products", :items, :properties, "priceCents", :type)
   end
 
   test "rejects a committed operation after an incompatible schema change" do

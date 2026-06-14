@@ -13,8 +13,13 @@ module McpGraphql
       {
         type: "object",
         properties: {
-          data: data_schema,
-          errors: { type: "array", items: { type: "object" } }
+          # `data` is nullable even when every selected field is non-null: a GraphQL
+          # field error nulls its nearest nullable ancestor, and propagation bubbles up
+          # to `data` itself when no nullable field intervenes. The result envelope must
+          # therefore accept `{ "data": null, "errors": [...] }` alongside the success shape.
+          data: { anyOf: [ data_schema, { type: "null" } ] },
+          errors: { type: "array", items: { type: "object" } },
+          extensions: { type: "object" }
         },
         required: [ "data" ],
         additionalProperties: false

@@ -33,42 +33,52 @@
         "type": "object",
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "products": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "name": {
-                      "type": "string"
-                    },
-                    "priceCents": {
-                      "type": "integer"
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "products": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "priceCents": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "priceCents"
+                      ],
+                      "additionalProperties": false
                     }
-                  },
-                  "required": [
-                    "id",
-                    "name",
-                    "priceCents"
-                  ],
-                  "additionalProperties": false
-                }
+                  }
+                },
+                "required": [
+                  "products"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
               }
-            },
-            "required": [
-              "products"
-            ],
-            "additionalProperties": false
+            ]
           },
           "errors": {
             "type": "array",
             "items": {
               "type": "object"
             }
+          },
+          "extensions": {
+            "type": "object"
           }
         },
         "required": [
@@ -109,39 +119,49 @@
         "type": "object",
         "properties": {
           "data": {
-            "type": "object",
-            "properties": {
-              "renameProduct": {
+            "anyOf": [
+              {
                 "type": "object",
                 "properties": {
-                  "id": {
-                    "type": "string"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "priceCents": {
-                    "type": "integer"
+                  "renameProduct": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "priceCents": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "priceCents"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
-                  "id",
-                  "name",
-                  "priceCents"
+                  "renameProduct"
                 ],
                 "additionalProperties": false
+              },
+              {
+                "type": "null"
               }
-            },
-            "required": [
-              "renameProduct"
-            ],
-            "additionalProperties": false
+            ]
           },
           "errors": {
             "type": "array",
             "items": {
               "type": "object"
             }
+          },
+          "extensions": {
+            "type": "object"
           }
         },
         "required": [
