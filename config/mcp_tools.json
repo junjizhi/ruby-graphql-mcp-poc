@@ -1,0 +1,154 @@
+{
+  "schema_sha256": "8d0a11a4b3ea9efbad063689c179f797b14c2b1623972397ceea2d44a5581767",
+  "tools": [
+    {
+      "name": "list_products",
+      "graphql_operation": "ListProducts",
+      "operation_type": "query",
+      "description": "List products, optionally filtering by a term in the product name.",
+      "operation_sha256": "9dd956f57c9e06e44db2241c4a9d753fee0aa1beb5beabc09815d2e66c291ad8",
+      "annotations": {
+        "read_only_hint": true,
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false
+      },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "products": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "priceCents": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "priceCents"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "products"
+            ],
+            "additionalProperties": false
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rename_product",
+      "graphql_operation": "RenameProduct",
+      "operation_type": "mutation",
+      "description": "Rename one product and return its updated public fields.",
+      "operation_sha256": "12d92b911e9cefd89ddc174819e6effd9645523d9c0c2073e7b4aa95ac10f25a",
+      "annotations": {
+        "read_only_hint": false,
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": false
+      },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "renameProduct": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "priceCents": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "priceCents"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "renameProduct"
+            ],
+            "additionalProperties": false
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

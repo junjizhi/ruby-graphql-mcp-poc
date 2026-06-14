@@ -1,0 +1,8 @@
+# List products, optionally filtering by a term in the product name.
+query ListProducts($query: String) {
+  products(query: $query) {
+    id
+    name
+    priceCents
+  }
+}

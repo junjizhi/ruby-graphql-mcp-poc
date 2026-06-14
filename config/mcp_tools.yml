@@ -1,0 +1,15 @@
+ListProducts:
+  name: list_products
+  annotations:
+    read_only_hint: true
+    destructive_hint: false
+    idempotent_hint: true
+    open_world_hint: false
+
+RenameProduct:
+  name: rename_product
+  annotations:
+    read_only_hint: false
+    destructive_hint: false
+    idempotent_hint: false
+    open_world_hint: false

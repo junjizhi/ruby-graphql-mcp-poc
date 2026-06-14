@@ -1,0 +1,8 @@
+# Rename one product and return its updated public fields.
+mutation RenameProduct($id: ID!, $name: String!) {
+  renameProduct(id: $id, name: $name) {
+    id
+    name
+    priceCents
+  }
+}
