@@ -126,7 +126,7 @@ GEM
       net-pop
       net-smtp
     marcel (1.2.1)
-    mcp (0.20.0)
+    mcp (0.22.0)
       json_schemer (>= 2.4)
     mini_mime (1.1.5)
     minitest (5.27.0)
@@ -287,7 +287,7 @@ DEPENDENCIES
   brakeman
   debug
   graphql (~> 2.6.3)
-  mcp (~> 0.20.0)
+  mcp (~> 0.22.0)
   minitest (~> 5.25)
   puma (>= 5.0)
   rails (= 8.0.2)
